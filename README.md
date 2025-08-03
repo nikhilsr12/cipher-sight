@@ -35,8 +35,9 @@
 **Cipher-Sight** is a Python-Flask web application that provides a user-friendly interface for steganography across:
 - 🖼️ Images
 - 🎵 Audio files
-<!-- - 📹 Videos -->
 - 📃 Text
+<!-- - 📹 Videos -->
+
 
 ---
 
