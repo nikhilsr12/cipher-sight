@@ -11,7 +11,7 @@
   <a href="https://github.com/nikhilsr12/cipher-sight"><strong>Explore the Docs »</strong></a>
   <br />
   <br />
-  <a href="https://drive.google.com/file/d/1hOWJVv_HxIVPX7SOtW9EZjpMvlLsj5ix/view?usp=sharing">🎥 View Demo</a>
+  <!-- <a href="https://drive.google.com/file/d/1hOWJVv_HxIVPX7SOtW9EZjpMvlLsj5ix/view?usp=sharing">🎥 View Demo</a> -->
 </p>
 
 ---
@@ -35,7 +35,7 @@
 **Cipher-Sight** is a Python-Flask web application that provides a user-friendly interface for steganography across:
 - 🖼️ Images
 - 🎵 Audio files
-- 📹 Videos
+<!-- - 📹 Videos -->
 - 📃 Text
 
 ---
