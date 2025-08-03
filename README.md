@@ -36,8 +36,6 @@
 - 🖼️ Images
 - 🎵 Audio files
 - 📃 Text
-<!-- - 📹 Videos -->
-
 
 ---
 
