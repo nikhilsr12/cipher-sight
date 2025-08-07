@@ -1,0 +1,52 @@
+{% extends 'video.html' %}
+{% block title %} STEGA | Video-Encode {% endblock %}
+{% block content %}
+    <div class="container mx-5 my-5">
+        <h1 class="text-info">Encode Result</h1>
+        <div class="card bg-light">
+            <div class="container-fluid">
+                {% if file %}
+                    <h5 class="my-2 text-success">
+                        Your Video:
+                    </h5>
+                    <video width="320" height="240" controls class="mb-2">
+                        <source src="static/{{ file.filename }}" type="video/mp4">
+                    </video>
+                {% else %}
+                    <p class="text-warning"> No Video selected</p>
+                    <br>
+                {% endif %}
+                <hr>
+                {% if message %}
+                    <h5 class="my-2 text-danger">
+                        Your Message:
+                    </h5>
+                    <div class="card mb-2">
+                        <div class="card-body">
+                          <p class="text-primary">{{ message }}</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-warning">No message recorded.</p>
+                {% endif %}
+                <hr>
+                {% if encryption %}
+                    <h5 class="my-2 text-success">
+                        Encrypted Video:
+                    </h5>
+                    <div class="col">
+                        <a class="btn btn-dark btn-sm row" href="static/enc-video.mp4" download>Download</a>
+                    </div>
+                    <br>
+                {% else %}
+                    <p class="text-warning"> No </p>
+                    <br>
+                {% endif %}
+                <hr>
+                <div>
+                    <a class="btn btn-primary my-2" href="/">Done</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

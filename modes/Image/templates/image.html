@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" 
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <style>
+        /* Fullscreen background with parallax effect */
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            height: 100vh;
+            background: url('https://source.unsplash.com/random/1920x1080/?technology,abstract') no-repeat center center fixed;
+            background-size: cover;
+            color: #bc4c4c;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Parallax effect */
+        .parallax {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            background: url('/static/image.jpg') no-repeat center center fixed;
+            background-size: cover;
+            filter: blur(5px);
+            animation: parallaxMove 20s linear infinite;
+        }
+
+        @keyframes parallaxMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 50% 50%; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s ease;
+        }
+
+        .navbar:hover {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .navbar-brand img {
+            margin-right: 10px;
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        /* Image pulse animation */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes slideInLeft {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* Content area styling */
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        /* Text animations */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            animation: textGlow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.5);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 30px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .content p {
+            font-size: 1.5rem;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            font-size: 14px;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            color: #ffd700;
+        }
+
+        /* New box styling for Encode/Decode sections */
+        .box {
+            background-color: #e0f7fa; /* Light blue */
+            padding: 2rem;
+            margin: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="parallax"></div>
+
+    <!-- Navbar start -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand ml-5" href="#">
+            <img src="https://img.icons8.com/color/30/000000/data-encryption.png" class="mr-2" />
+            <b>S T E G A</b>
+        </a>
+    </nav>
+    <!-- Navbar end -->
+
+    {% block content %}
+    <div class="content">
+        <h1>Welcome to STEGA</h1>
+        <p>Secure your data with the latest encryption techniques.</p>
+
+        <!-- Example Encode/Decode Boxes -->
+        <div class="box">
+            <h3>Encode Your Message</h3>
+            <input type="text" class="form-control" placeholder="Enter text to encode">
+            <button class="btn btn-primary mt-3">Encode</button>
+        </div>
+        
+        <div class="box">
+            <h3>Decode Your Message</h3>
+            <input type="text" class="form-control" placeholder="Enter encoded text">
+            <button class="btn btn-danger mt-3">Decode</button>
+        </div>
+    </div>
+    {% endblock %}
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 STEGA. All rights reserved. <a href="#">Privacy Policy</a></p>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" 
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" 
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" 
+    integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" 
+    crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" 
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" 
+    crossorigin="anonymous"></script>
+</body>
+</html>

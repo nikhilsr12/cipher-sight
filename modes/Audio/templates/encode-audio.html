@@ -1,0 +1,27 @@
+{% extends 'audio.html' %}
+{% block title %} STEGA | Audio-Encode {% endblock %}
+{% block content %}
+    <div class="jumbotron jumbotron-fluid mx-5 my-5 rounded-lg" style="background-color: #f8f9fa;">
+        <div class="container">
+            <h1 class="display-4 text-monospace" style="color: #1E90FF;">Encode</h1>
+            <hr>
+            <!--Form start-->
+            <form action="/audio/encode-result" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="exampleFormControlFile1" style="color: #32CD32;">📃 Write your secret message:</label>
+                    <textarea class="form-control" rows="5" name="message" required></textarea>
+                    <br>
+                    <label for="exampleFormControlFile1" style="color: #FFD700;">🎵 Choose your secret Audio file:</label>
+                    <input type="file" name="audio" accept="audio/*" class="form-control-file" id="exampleFormControlFile1" required>
+                    <form method="POST" enctype="multipart/form-data">
+                       
+                        <input type="password" name="secret_key" placeholder="Enter secret key" required>
+                        <button type="submit">Encode</button>
+                      </form>
+                </div>
+                <button type="submit" class="btn btn-primary" style="background-color: #20B2AA; color: white;">Submit</button>
+            </form>
+            <!--Form end-->
+        </div>
+    </div>
+{% endblock %}

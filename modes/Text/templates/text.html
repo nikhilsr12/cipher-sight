@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" 
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg,#873687, #46138d); /* Stunning gradient background */
+            background-size: 400% 400%;
+            animation: gradientAnimation 20s ease infinite; /* Smooth gradient animation */
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8); /* Semi-transparent navbar */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar:hover {
+            background: rgba(0, 0, 0, 1); /* Darker on hover */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Page Content Section */
+        .container {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 3px 3px 20px rgba(0, 0, 0, 0.7);
+            animation: fadeInUp 3s ease-out;
+        }
+
+        p {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.6);
+            animation: fadeIn 3s ease-out;
+        }
+
+        /* Button Styles */
+        .btn {
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 25px;
+            text-transform: uppercase;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #feb47b, #ff7e5f);
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Keyframe Animations */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Background Image Styling */
+        .jumbotron {
+            background: url('/static/text.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 100px 20px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .jumbotron h1 {
+            font-size: 4rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .jumbotron p {
+            font-size: 1.5rem;
+            animation: fadeIn 3s ease-out;
+        }
+
+        /* Animated Cards */
+        .card {
+            background-size: cover;
+            background-position: center;
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card img {
+            transition: opacity 0.5s ease;
+        }
+
+        .card-body {
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Secret message styling */
+        #divClipboard {
+            color: black;
+            font-weight: bold;
+            font-size: 1.5rem;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 50px 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .jumbotron {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!--Navbar start-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand ml-5 " href="#">
+            <img src="https://img.icons8.com/color/30/000000/data-encryption.png" class="mr-2"/>
+            <b> S T E G A</b>
+        </a>
+    </nav>
+    <!--Navbar end-->
+
+    {% block content %}
+    <div class="container-fluid mx-5 my-5">
+        <h1>Decode Result</h1>
+        <div class="card bg-light">
+            <div class="container-fluid">
+                
+                {% if text_decryption %}
+                <h5 class="mt-3 mb-3">
+                    Your secret message:
+                </h5>
+                    <div>
+                        <button class="btn btn-dark btn-sm" onclick="copyClipboard()">📋 Copy text</button>
+                    </div>
+                    <div class="card mb-1">
+                        <div class="card-body" id="divClipboard">
+                            {{ message }}
+                        </div>
+                    </div>
+                {% else %}
+                    <p>No message found</p>
+                {% endif %}
+
+                <div>
+                    <a class="btn btn-primary my-3" href="/">Done</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
+
+    <!-- Copy Text Javascript -->
+    <script>
+        function copyClipboard() {
+            var elm = document.getElementById("divClipboard");
+            if (document.body.createTextRange) {
+                var range = document.body.createTextRange();
+                range.moveToElementText(elm);
+                range.select();
+                document.execCommand("Copy");
+            } else if (window.getSelection) {
+                var selection = window.getSelection();
+                var range = document.createRange();
+                range.selectNodeContents(elm);
+                selection.removeAllRanges();
+                selection.addRange(range);
+                document.execCommand("Copy");
+            }
+        }
+    </script>
+
+    <!-- Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" 
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" 
+    crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" 
+    integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" 
+    crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" 
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" 
+    crossorigin="anonymous"></script>
+</body>
+</html>

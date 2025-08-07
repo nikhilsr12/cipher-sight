@@ -1,0 +1,63 @@
+{% extends 'audio.html' %}
+{% block title %} STEGA | Audio-Encode {% endblock %}
+{% block content %}
+    <div class="container mx-5 my-5">
+        <h1 style="color: #1E90FF;">Encode Result</h1>
+        <div class="card bg-light">
+            <div class="container-fluid">
+                <!-- {% for key, value in result.items() %} -->
+                <!-- {% if value %} -->
+                <!-- <p> {{ value }}</p> -->
+                <!-- {% else %} -->
+                <!-- <p> No message selected </p> -->
+                <!-- {% endif %} -->
+                <!-- {% endfor %} -->
+
+                {% if file %}
+                    <h5 class="my-2" style="color: #32CD32;">
+                        Your Audio:
+                    </h5>
+                    <audio controls class="mb-2">
+                        <source src="static/{{ file.filename }}" type="audio/wav">
+                    </audio>
+                {% else %}
+                    <p style="color: #FF6347;"> No Audio selected</p>
+                    <br>
+                {% endif %}
+                    <hr>
+                {% if message %}
+                    <h5 class="my-2" style="color: #FFD700;">
+                        Your Message:
+                    </h5>
+                    <div class="card mb-2">
+                        <div class="card-body" style="color: #2F4F4F;">
+                          {{ message }}
+                        </div>
+                    </div>
+                {% else %}
+                    <p style="color: #FF6347;">No message recorded.</p>
+                {% endif %}
+                    <hr>
+                {% if audio_encryption %}
+                    <h5 class="my-2" style="color: #8A2BE2;">
+                        Encrypted Audio:
+                    </h5>
+
+                    <div class="col">
+                        <!-- <img class="row mb-1" src="static/encrypted_audio_image.png" style="width:100px; height:100px"/> -->
+                        <a class="btn btn-dark btn-sm row" href="static/song_embedded.wav" download>Download</a>
+                    </div>
+                    <br>
+                {% else %}
+                    <p style="color: #FF6347;"> No </p>
+                    <br>
+                {% endif %}
+                    <hr>
+                <div>
+                    <a class="btn btn-primary my-2" href="/" style="background-color: #20B2AA; color: white;">Done</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+{% endblock %}

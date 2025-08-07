@@ -1,0 +1,117 @@
+/* styles.css */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #2b5876, #4e4376);
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background-color: lightblue;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 25px;
+    text-decoration: none;
+    text-align: center;
+    width: 200px;
+    margin: 20px auto;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* Hover effect for the Home button */
+.back-btn:hover {
+    background-color: white;
+    color: lightblue;
+}
+
+.header {
+    padding: 50px 0;
+    background: url('/static/download.jpg') no-repeat center/cover;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.header p {
+    font-size: 1.2em;
+    margin: 0;
+    animation: fadeIn 3s ease-in-out;
+}
+
+.about-section {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    margin: 20px;
+    animation: slideUp 2s ease-in-out;
+}
+
+.about-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    color: #ffe6b3;
+}
+
+.about-section p {
+    line-height: 1.6;
+}
+
+.feature {
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    animation: fadeIn 3s ease-in-out;
+}
+
+.feature h3 {
+    font-size: 1.8em;
+    color: #ffcc66;
+    margin-bottom: 10px;
+}
+
+.footer {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #ccc;
+    font-size: 0.9em;
+    animation: slideUp 3s ease-in-out;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
